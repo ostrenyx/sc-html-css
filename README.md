@@ -1,39 +1,66 @@
-# Шпаргалка HTML + CSS: усі 20 уроків
-
-Усе, що ми пройшли, по уроках: шаблон коду, що означає кожна частина, і де помилялися.
-CSS (уроки 13–19) розписаний найдетальніше, з перекладом польських формулювань із завдань.
+# Каркаси HTML + CSS
 
 ## Зміст
 
 **HTML**
-- [1. Каркас сторінки](#1-каркас-сторінки)
-- [2. Текст](#2-текст)
-- [3. Посилання](#3-посилання)
-- [4. Списки](#4-списки)
-- [5. Проста таблиця](#5-проста-таблиця)
-- [6. Colspan і rowspan](#6-colspan-і-rowspan)
-- [7. Таблиця в таблиці](#7-таблиця-в-таблиці)
-- [8. Форма і текстові поля](#8-форма-і-текстові-поля)
-- [9. Radio і checkbox](#9-radio-і-checkbox)
-- [10. Select](#10-select)
-- [11. Textarea readonly disabled файл кнопки fieldset](#11-textarea-readonly-disabled-файл-кнопки-fieldset)
-- [12. Турнір структура](#12-турнір-структура)
+[Сторінка](#сторінка) ·
+[Текст](#текст) ·
+[Посилання](#посилання) ·
+[Список вкладений](#список-вкладений) ·
+[Таблиця проста](#таблиця-проста) ·
+[Таблиця colspan rowspan](#таблиця-colspan-rowspan) ·
+[Таблиця в таблиці](#таблиця-в-таблиці) ·
+[Семантичні теги](#семантичні-теги)
+
+**Форма**
+[Form](#form) ·
+[Text email password](#text-email-password) ·
+[Maxlength value placeholder required](#maxlength-value-placeholder-required) ·
+[Radio](#radio) ·
+[Checkbox](#checkbox) ·
+[Select випадний optgroup](#select-випадний-optgroup) ·
+[Select розгорнутий](#select-розгорнутий) ·
+[Textarea](#textarea) ·
+[Readonly disabled](#readonly-disabled) ·
+[Файл](#файл) ·
+[Кнопки](#кнопки) ·
+[Fieldset legend](#fieldset-legend) ·
+[Форма в таблиці](#форма-в-таблиці)
 
 **CSS**
-- [13. Підключення CSS і селектори](#13-підключення-css-і-селектори)
-- [14. Шрифти й текст](#14-шрифти-й-текст)
-- [15. Фон картинка градієнт](#15-фон-картинка-градієнт)
-- [16. Margin padding border](#16-margin-padding-border)
-- [17. Посилання і списки в CSS](#17-посилання-і-списки-в-css)
-- [18. Семантичні теги і viewport](#18-семантичні-теги-і-viewport)
-- [19. Grid і media готовий шаблон](#19-grid-і-media-готовий-шаблон)
-- [20. Чекліст і всі помилки](#20-чекліст-і-всі-помилки)
+[Підключення](#підключення) ·
+[Селектори](#селектори) ·
+[Текст і шрифт](#текст-і-шрифт) ·
+[Фон і картинка](#фон-і-картинка) ·
+[Градієнт](#градієнт) ·
+[Рамки й відступи](#рамки-й-відступи) ·
+[Картка](#картка) ·
+[Таблиця CSS](#таблиця-css) ·
+[Посилання CSS](#посилання-css) ·
+[Списки CSS](#списки-css) ·
+[Меню](#меню) ·
+[Перша літера тінь атрибут](#перша-літера-тінь-атрибут) ·
+[Grid і media](#grid-і-media)
+
+**Готові завдання**
+[Tabele wzór 1](#tabele-wzór-1) ·
+[Tabele wzór 2](#tabele-wzór-2) ·
+[Tabele wzór 3](#tabele-wzór-3) ·
+[Tabele wzór 4](#tabele-wzór-4) ·
+[Formularz przykład](#formularz-przykład) ·
+[Formularze zadanie 1](#formularze-zadanie-1) ·
+[Formularz zadanie 2](#formularz-zadanie-2) ·
+[Turniej gier](#turniej-gier) ·
+[CSS ćwiczenia 1](#css-ćwiczenia-1) ·
+[CSS ćwiczenia 2](#css-ćwiczenia-2) ·
+[Pracownie](#pracownie) ·
+[Szablon responsywny](#szablon-responsywny)
 
 ---
 
-## 1. Каркас сторінки
+# HTML
 
-У новому файлі `.html` набери `!` і натисни Tab, VS Code вставить усе сам.
+## Сторінка
 
 ```html
 <!DOCTYPE html>
@@ -41,7 +68,7 @@ CSS (уроки 13–19) розписаний найдетальніше, з п�
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Nazwa karty</title>
+    <title>Tytuł</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -50,150 +77,784 @@ CSS (уроки 13–19) розписаний найдетальніше, з п�
 </html>
 ```
 
-| Рядок | Що робить |
-| --- | --- |
-| `<!DOCTYPE html>` | «це HTML», завжди перший рядок |
-| `<html lang="pl">` | уся сторінка, мова польська |
-| `<head>` | службова частина, на сторінці не видно |
-| `<meta charset="UTF-8">` | щоб працювали ą ę ł ś |
-| `<meta name="viewport" ...>` | щоб телефон не зменшував сторінку |
-| `<title>` | текст на вкладці браузера |
-| `<link rel="stylesheet" href="style.css">` | підключення CSS |
-| `<body>` | усе, що видно на сторінці |
-
-- Тег відкривається `<p>` і закривається `</p>` (зі скісною рискою).
-- Не закриваються: `<br>`, `<input>`, `<img>`, `<meta>`, `<link>`.
-- Закривати у зворотному порядку: `<p><b>tekst</b></p>`, а не `<p><b>tekst</p></b>`.
-- Атрибут пишеться у відкривальному тезі: `назва="значення"`, наприклад `href="..."`, `class="..."`.
-
----
-
-## 2. Текст
+## Текст
 
 ```html
-<h1>Największy nagłówek</h1>
-<h2>Mniejszy nagłówek</h2>
+<h1>Nagłówek 1</h1>
+<h2>Nagłówek 2</h2>
 <p>Akapit z <b>pogrubionym</b> i <i>pochylonym</i> słowem.</p>
 <p>Pierwsza linia<br>Druga linia</p>
+<p>Tekst z <span class="wyroznienie">wyróżnionym</span> słowem.</p>
+<hr>
+<p>&copy; 2026</p>
 ```
 
-| Тег | Що робить |
-| --- | --- |
-| `p` | абзац: з нового рядка, з проміжком |
-| `br` | перенос рядка всередині абзацу, без проміжку; не закривається |
-| `b` | жирний (pogrubiony) |
-| `i` | курсив (pochylony) |
-| `h1`–`h6` | заголовки від найбільшого до найменшого; `h1` один на сторінку |
-
-- `h1` і `h2` **не кладуться** в `p`.
-- Браузер ігнорує Enter у коді: для нового рядка потрібен `br` або новий `p`.
-- `<br><br>` дає новий рядок плюс порожній рядок.
-
----
-
-## 3. Посилання
+## Посилання
 
 ```html
-<a href="https://www.ur.edu.pl" target="_blank">Uniwersytet Rzeszowski</a>
+<a href="https://www.ur.edu.pl">Link</a>
+<a href="https://www.ur.edu.pl" target="_blank">Link w nowej karcie</a>
 <a href="strona2.html">Plik w tym samym folderze</a>
-<a href="../index.html">Plik w folderze wyżej</a>
+<a href="../index.html">Plik folder wyżej</a>
+<a href="#kontakt">Do elementu z id="kontakt"</a>
+<a href="mailto:adres@ur.edu.pl">E-mail</a>
 ```
 
-- `href` вказує, куди веде посилання. Текст між тегами людина бачить і клікає.
-- `target="_blank"` відкриває в новій вкладці.
-- `../` означає «вийди з папки на рівень вище».
-
----
-
-## 4. Списки
+## Список вкладений
 
 ```html
-<h2>Moje zainteresowania</h2>
 <ol>
-    <li>Siłownia</li>
-    <li>Ulubione produkty
+    <li>Pierwsza pozycja</li>
+    <li>Druga pozycja
         <ul>
-            <li>Kaki</li>
-            <li>Mandarynki</li>
+            <li>Pierwsza pozycja</li>
+            <li>Druga pozycja</li>
         </ul>
     </li>
-    <li>Fizjoterapia</li>
+    <li>Trzecia pozycja</li>
 </ol>
 ```
 
-- `ol` нумерований (1. 2. 3.), `ul` з крапками, `li` один пункт.
-- В `ol` і `ul` можуть лежати **тільки** `li`. Усе інше кладеться всередину `li`.
-- Вкладений список стоїть усередині пункту, а `</li>` закривається **після** `</ul>`.
-- Назва списку пишеться як `h2` **над** списком, не всередині `ol`.
-
----
-
-## 5. Проста таблиця
+## Таблиця проста
 
 ```html
 <table border="1">
     <tr>
-        <th>Dzień</th>
-        <th>Partia</th>
+        <th>Nagłówek 1</th>
+        <th>Nagłówek 2</th>
+        <th>Nagłówek 3</th>
     </tr>
     <tr>
-        <td>Wtorek</td>
-        <td>Pośladki</td>
+        <td>Komórka</td>
+        <td>Komórka</td>
+        <td>Komórka</td>
     </tr>
 </table>
 ```
 
-| Тег | Від слова | Що це |
-| --- | --- | --- |
-| `table` | table | уся таблиця |
-| `tr` | table row | рядок, «полиця» для клітинок |
-| `td` | table data | звичайна клітинка |
-| `th` | table header | клітинка-заголовок: жирна, по центру |
-
-- Текст тільки в `td` або `th`, ніколи прямо в `tr`.
-- `td` і `th` тільки всередині `tr`.
-- Колонок окремо не пишуть: вони складаються з клітинок у рядку.
-- `border="1"` вмикає лінії.
-
----
-
-## 6. Colspan і rowspan
+## Таблиця colspan rowspan
 
 ```html
 <table border="1">
     <tr>
-        <th colspan="3">Mój plan treningowy</th>
+        <th colspan="3">Tytuł na 3 kolumny</th>
     </tr>
     <tr>
-        <td rowspan="2">Poniedziałek</td>
-        <td rowspan="2">Plecy</td>
-        <td>Wiosłowanie</td>
+        <td rowspan="2">Na 2 wiersze</td>
+        <td>B</td>
+        <td>C</td>
     </tr>
     <tr>
-        <!-- перші 2 місця заброньовані згори, їх НЕ пишемо -->
-        <td>Podciąganie</td>
+        <!-- pierwsze miejsce zajęte przez rowspan z góry -->
+        <td>B</td>
+        <td>C</td>
+    </tr>
+    <tr>
+        <td colspan="2">Na 2 kolumny</td>
+        <td>C</td>
     </tr>
 </table>
 ```
 
-- `colspan` і `rowspan` стоять **тільки** на `td` або `th`, ніколи на `tr`.
-- `colspan="N"`: клітинка займає N колонок вшир.
-- `rowspan="N"`: клітинка займає N рядків вниз; у наступних рядках це місце пропускаєш.
-
-**Алгоритм для будь-якої складної таблиці:**
-
-1. Порахуй колонки по найдрібнішому рядку (де найбільше клітинок).
-2. Пиши рядки зверху вниз, кожен рядок = один `tr`.
-3. У рядку йди зліва направо й пиши клітинку, яка **починається** в цьому рядку.
-4. Широка клітинка отримує `colspan` (під скількома колонками стоїть), висока `rowspan` (на скільки рядків спускається).
-5. Місця, заброньовані `rowspan` згори, пропускай.
-6. Перевірка: у кожному рядку сума колонок однакова.
-
-Приклад Wzór 4, 6 колонок:
+## Таблиця в таблиці
 
 ```html
 <table border="1">
-    <tr><th colspan="6">PROJEKT ZESPOŁOWY — HARMONOGRAM</th></tr>
+    <tr>
+        <td>Laptop X</td>
+        <td>
+            <table border="1">
+                <tr><td>Procesor</td><td>Core i5</td></tr>
+                <tr><td>RAM</td><td>16 GB</td></tr>
+            </table>
+        </td>
+    </tr>
+</table>
+```
+
+## Семантичні теги
+
+```html
+<header>
+    <h1>Nazwa strony</h1>
+    <nav>
+        <ul>
+            <li><a href="#">Strona główna</a></li>
+            <li><a href="#">O nas</a></li>
+            <li><a href="#">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section>
+        <h2>Sekcja</h2>
+        <article>
+            <h3>Artykuł</h3>
+            <p>Treść.</p>
+        </article>
+    </section>
+    <aside>Dodatkowe informacje</aside>
+</main>
+
+<footer>
+    <p>&copy; 2026</p>
+</footer>
+```
+
+Старий варіант з лекції:
+
+```html
+<div id="top">
+    <header id="NAGLOWEK">Nagłówek</header>
+    <nav id="MENU">Menu nawigacyjne</nav>
+    <aside id="INFORMACJE">Dodatkowe informacje</aside>
+    <article id="TRESC">Treść strony</article>
+    <footer id="STOPKA">Stopka serwisu</footer>
+</div>
+```
+
+---
+
+# Форма
+
+## Form
+
+```html
+<form action="#" method="post" enctype="multipart/form-data">
+
+</form>
+```
+
+## Text email password
+
+```html
+<label for="imie">Imię i nazwisko:</label>
+<input type="text" id="imie" name="imie"><br>
+
+<label for="email">E-mail:</label>
+<input type="email" id="email" name="email"><br>
+
+<label for="haslo">Hasło:</label>
+<input type="password" id="haslo" name="haslo"><br>
+
+<label for="telefon">Telefon:</label>
+<input type="tel" id="telefon" name="telefon"><br>
+
+<label for="www">WWW:</label>
+<input type="url" id="www" name="www"><br>
+
+<label for="wiek">Wiek:</label>
+<input type="number" id="wiek" name="wiek"><br>
+
+<label for="data">Data:</label>
+<input type="date" id="data" name="data">
+```
+
+## Maxlength value placeholder required
+
+```html
+<label for="pseudonim">Pseudonim (maks. 15 znaków):</label>
+<input type="text" id="pseudonim" name="pseudonim" maxlength="15"><br>
+
+<label for="uczelnia">Uczelnia:</label>
+<input type="text" id="uczelnia" name="uczelnia" value="Uniwersytet Rzeszowski"><br>
+
+<label for="miasto">Miasto:</label>
+<input type="text" id="miasto" name="miasto" placeholder="np. Rzeszów"><br>
+
+<label for="firma">Firma*:</label>
+<input type="text" id="firma" name="firma" required size="30">
+```
+
+## Radio
+
+```html
+<input type="radio" id="zawodnik" name="udzial" value="zawodnik" checked>
+<label for="zawodnik">Zawodnik</label>
+
+<input type="radio" id="rezerwowy" name="udzial" value="rezerwowy">
+<label for="rezerwowy">Rezerwowy</label>
+
+<input type="radio" id="widz" name="udzial" value="widz">
+<label for="widz">Widz</label>
+```
+
+## Checkbox
+
+```html
+<input type="checkbox" id="warsztaty" name="aktywnosci" value="warsztaty" checked>
+<label for="warsztaty">Warsztaty</label><br>
+
+<input type="checkbox" id="konkurs" name="aktywnosci" value="konkurs">
+<label for="konkurs">Konkurs wiedzy</label><br>
+
+<input type="checkbox" id="spotkanie" name="aktywnosci" value="spotkanie" disabled>
+<label for="spotkanie">Spotkanie — brak miejsc</label>
+```
+
+## Select випадний optgroup
+
+```html
+<label for="gra">Gra:</label>
+<select id="gra" name="gra">
+    <optgroup label="Gry zespołowe">
+        <option value="cs2">Counter-Strike 2</option>
+        <option value="lol">League of Legends</option>
+        <option value="valorant">Valorant</option>
+    </optgroup>
+    <optgroup label="Gry indywidualne">
+        <option value="tetris">Tetris</option>
+        <option value="szachy" selected>Szachy</option>
+        <option value="minecraft">Minecraft</option>
+    </optgroup>
+</select>
+```
+
+## Select розгорнутий
+
+```html
+<label for="termin">Termin:</label>
+<select id="termin" name="termin" size="3">
+    <option value="pt">Piątek 15:00</option>
+    <option value="sb">Sobota 10:00</option>
+    <option value="nd">Niedziela 10:00</option>
+</select>
+
+<label for="kraj">Kraj*:</label>
+<select id="kraj" name="kraj" required>
+    <option value="">wybierz</option>
+    <option value="pl">Polska</option>
+    <option value="ua">Ukraina</option>
+</select>
+```
+
+## Textarea
+
+```html
+<label for="opis">Opis:</label><br>
+<textarea id="opis" name="opis" rows="6" cols="50"></textarea><br>
+
+<label for="regulamin">Regulamin:</label><br>
+<textarea id="regulamin" name="regulamin" rows="4" cols="60" readonly>1. Zasada pierwsza.
+2. Zasada druga.
+3. Zasada trzecia.</textarea>
+```
+
+## Readonly disabled
+
+```html
+<label for="wydarzenie">Wydarzenie:</label>
+<input type="text" id="wydarzenie" name="wydarzenie" value="LEVEL UP" readonly><br>
+
+<label for="stanowisko">Numer stanowiska:</label>
+<input type="text" id="stanowisko" name="stanowisko" value="Przydziela organizator" disabled>
+```
+
+## Файл
+
+```html
+<label for="awatar">Awatar (JPEG lub GIF):</label>
+<input type="file" id="awatar" name="awatar" accept="image/jpeg, image/gif">
+```
+
+## Кнопки
+
+```html
+<input type="submit" value="Wyślij">
+<input type="reset" value="Wyczyść">
+<input type="button" value="Przycisk">
+```
+
+## Fieldset legend
+
+```html
+<fieldset>
+    <legend>1. Dane uczestnika</legend>
+
+</fieldset>
+
+<fieldset>
+    <legend align="right">Imię i nazwisko</legend>
+
+</fieldset>
+```
+
+## Форма в таблиці
+
+```html
+<form action="#" method="post">
+    <table>
+        <tr>
+            <th colspan="2">dane</th>
+        </tr>
+        <tr>
+            <td class="opis"><label for="firma">Firma*</label></td>
+            <td><input type="text" id="firma" name="firma" required></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <input type="submit" value="Wyślij">
+                <input type="reset" value="Wyczyść">
+            </td>
+        </tr>
+    </table>
+</form>
+```
+
+---
+
+# CSS
+
+## Підключення
+
+```html
+<!-- у head: окремий файл -->
+<link rel="stylesheet" href="style.css">
+
+<!-- у head: тег style -->
+<style>
+    p { color: red; }
+</style>
+
+<!-- атрибут style на елементі -->
+<p style="color: red;">Tekst</p>
+```
+
+## Селектори
+
+```css
+p { }                 /* усі <p> */
+.karta { }            /* усі з class="karta" */
+#tytul { }            /* один з id="tytul" */
+h1, h2 { }            /* і h1, і h2 */
+.karta h2 { }         /* h2 ВСЕРЕДИНІ .karta (пробіл) */
+.karta.zajeta { }     /* елемент з ОБОМА класами (без пробілу) */
+a.maly { }            /* <a class="maly"> */
+p[type] { }           /* <p> з атрибутом type */
+p[type="b"] { }       /* <p type="b"> */
+a:hover { }           /* під мишкою */
+p::first-letter { }   /* перша літера */
+* { }                 /* усі елементи */
+
+/* сила: style="" > #id > .klasa > тег; при рівній силі перемагає нижчий у файлі */
+```
+
+## Текст і шрифт
+
+```css
+body {
+    font-family: Verdana;           /* czcionka; кілька слів: "Times New Roman" */
+    font-size: 12px;                /* rozmiar */
+    color: navy;                    /* kolor; granatowy = navy */
+}
+
+.akapit {
+    font-weight: bold;              /* pogrubienie; normal = звичайний */
+    font-style: italic;             /* kursywa / pochylony */
+    font-variant: small-caps;       /* kapitaliki */
+    text-transform: uppercase;      /* WIELKIE litery; lowercase / capitalize */
+    text-decoration: none;          /* brak podkreślenia; underline */
+    text-align: center;             /* wyrównanie: left / center / right / justify */
+    text-indent: 30px;              /* wcięcie pierwszego wiersza */
+    letter-spacing: 5px;            /* odstęp między literami */
+    word-spacing: 20px;             /* odstęp między słowami */
+    line-height: 1.6;               /* interlinia */
+    text-shadow: 2px 2px 4px gray;  /* cień: вправо, вниз, розмиття, колір */
+}
+```
+
+## Фон і картинка
+
+```css
+body {
+    background-color: #fde4ec;          /* kolor tła */
+    background-image: url("tlo.jpg");   /* obrazek; файл у тій самій папці */
+    background-repeat: no-repeat;       /* bez powtarzania */
+    background-position: center;        /* na środku */
+    background-attachment: fixed;       /* zablokowany, не їде при прокрутці */
+    background-size: cover;             /* на весь екран */
+}
+```
+
+## Градієнт
+
+```css
+.a { background: linear-gradient(white, black); }                    /* зверху вниз */
+.b { background: linear-gradient(to right, pink, hotpink); }         /* зліва направо */
+.c { background: linear-gradient(45deg, pink, purple); }             /* під кутом */
+.d { background: radial-gradient(circle at 25% 70%, white, gray); }  /* круглий, центр 25% зліва 70% зверху */
+```
+
+## Рамки й відступи
+
+```css
+.element {
+    border: 2px solid black;        /* obramowanie: товщина, тип, колір */
+    border: 4px dashed black;       /* пунктир рисками */
+    border: 3px dotted black;       /* крапками */
+    border-left: 5px solid green;   /* лише ліва сторона */
+    border-left-color: orange;      /* лише колір лівої */
+    border-radius: 10px;            /* zaokrąglone rogi */
+
+    padding: 15px;                  /* odstęp WEWNĄTRZ: tekst nie przylega do krawędzi */
+    padding: 10px 20px;             /* верх/низ 10, ліво/право 20 */
+
+    margin: 20px;                   /* odstęp NA ZEWNĄTRZ, od sąsiadów */
+    margin-left: 10px;              /* oddalony od lewego marginesu */
+    margin-top: 10px;               /* oddalony od górnego marginesu */
+    margin: 0 0 5px 0;              /* верх, право, низ, ліво */
+    margin: auto;                   /* по центру */
+
+    width: 80px;                    /* szerokość */
+    height: 90px;                   /* wysokość */
+    box-shadow: 0 2px 6px gray;     /* cień ramki */
+}
+
+body { margin: 0; }                 /* без білої рамки навколо сторінки */
+```
+
+## Картка
+
+```css
+.karta {
+    background-color: white;
+    border: 1px solid #c2cbd4;
+    border-left: 5px solid green;   /* після border, щоб перебити ліву сторону */
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.karta h2 { margin: 0 0 8px 0; }
+.karta p  { margin: 4px 0; }
+
+.status {
+    font-weight: bold;
+    color: green;
+}
+
+.zajeta {                           /* <article class="karta zajeta"> */
+    background-color: #fff3e7;
+    border-left-color: #a24c21;
+}
+
+.zajeta .status {                   /* статус усередині зайнятої картки */
+    color: #a24c21;
+}
+
+.karta:hover {                      /* підсвітка при наведенні */
+    background-color: #ffe0ec;
+}
+```
+
+## Таблиця CSS
+
+```css
+table {
+    border-collapse: collapse;      /* склеїти подвійні рамки */
+}
+
+td, th {
+    border: 1px solid black;
+    padding: 6px 10px;
+    text-align: center;
+}
+
+th {
+    background-color: #a9cbeb;
+}
+
+td {
+    vertical-align: top;            /* текст угорі клітинки */
+}
+
+.dom td {                           /* клітинки таблиці class="dom" */
+    background-color: red;
+    border: 4px dashed black;
+    width: 80px;
+    height: 90px;
+}
+
+.okno {                             /* мала таблиця по центру клітинки */
+    margin: auto;
+}
+
+.okno td {                          /* стоїть нижче, тому перебиває .dom td */
+    background-color: yellow;
+    border: 3px solid black;
+}
+```
+
+## Посилання CSS
+
+```css
+/* порядок завжди: link, visited, hover, active */
+a:link    { color: navy; }                           /* przed najechaniem */
+a:visited { color: gray; text-decoration: none; }    /* po najechaniu / kliknięty */
+a:hover   { color: red; text-decoration: none; }     /* w trakcie najechania */
+a:active  { color: orange; }                         /* podczas kliknięcia */
+
+/* окреме посилання через клас: <a class="link1"> */
+.link1:link  { font-size: 20px; color: red; }
+.link1:hover { font-size: 100px; color: blue; }
+```
+
+## Списки CSS
+
+```css
+.lista li {                         /* усі пункти, і вкладені теж */
+    color: red;
+    font-weight: bold;
+}
+
+.lista ul li {                      /* лише вкладені */
+    color: blue;
+    font-weight: normal;
+    font-style: italic;
+    list-style-type: disc;          /* disc • / circle ○ / square ■ / decimal 1 / none */
+}
+```
+
+## Меню
+
+```css
+nav ul {
+    list-style-type: none;          /* без крапок */
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;                /* пункти в один рядок */
+    margin-right: 20px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+}
+```
+
+## Перша літера тінь атрибут
+
+```css
+p::first-letter {                   /* перша літера абзацу */
+    font-size: 40px;
+    color: blue;
+}
+
+p[type] {                           /* <p type="..."> */
+    color: red;
+}
+
+p[type="b"] {                       /* <p type="b"> */
+    color: yellow;
+}
+
+div span {                          /* span усередині div */
+    color: white;
+}
+```
+
+## Grid і media
+
+```css
+/* ТЕЛЕФОН: 1 колонка */
+.pracownie {                        /* grid ставиться на КОНТЕЙНЕР, не на картки */
+    display: grid;
+    grid-template-columns: 1fr;     /* одна колонка */
+    gap: 14px;                      /* równe odstępy */
+    padding: 24px 4%;
+}
+
+/* КОМП'ЮТЕР: від 700px 3 колонки. @media завжди в кінці файлу */
+@media (min-width: 700px) {
+    .pracownie {
+        grid-template-columns: repeat(3, 1fr);   /* 3 однакові колонки */
+    }
+}
+```
+
+```css
+/* інші варіанти колонок */
+.a { grid-template-columns: repeat(2, 1fr); }   /* 2 однакові */
+.b { grid-template-columns: 200px 1fr; }        /* вузька 200px + широка */
+.c { grid-template-columns: 1fr 2fr; }          /* друга вдвічі ширша */
+.d { grid-column: 1 / 3; }                      /* елемент на 2 колонки, як colspan */
+
+/* інші умови */
+@media (max-width: 600px) { }                           /* 600px і вужче */
+@media (min-width: 480px) and (max-width: 1024px) { }   /* обидві умови */
+@media (orientation: landscape) { }                     /* горизонтально */
+```
+
+```css
+/* шаблон з лекції: меню | treść, шапка і стопка на всю ширину */
+#top { display: grid; gap: 10px; }
+
+@media (min-width: 800px) {
+    #top { grid-template-columns: 200px 1fr; }
+    #NAGLOWEK, #STOPKA { grid-column: 1 / 3; }
+}
+```
+
+---
+
+# Готові завдання
+
+## Tabele wzór 1
+
+```html
+<table>
+    <tr>
+        <th colspan="6" class="tytul">PLAN ZAJĘĆ — INFORMATYKA, ROK II</th>
+    </tr>
+    <tr>
+        <th rowspan="2">Godzina</th>
+        <th colspan="3">ZAJĘCIA W TYGODNIU</th>
+        <th colspan="2" class="weekend">ZAJĘCIA WEEKENDOWE</th>
+    </tr>
+    <tr>
+        <th>Poniedziałek</th>
+        <th>Wtorek</th>
+        <th>Środa</th>
+        <th>Sobota</th>
+        <th>Niedziela</th>
+    </tr>
+    <tr>
+        <td>8:00–9:30</td>
+        <td rowspan="2">Programowanie<br>sala 201</td>
+        <td>Bazy danych</td>
+        <td>Sieci komputerowe</td>
+        <td rowspan="2">Projekt<br>grupa A</td>
+        <td rowspan="2">Projekt<br>grupa B</td>
+    </tr>
+    <tr>
+        <td>9:45–11:15</td>
+        <td>Bazy danych</td>
+        <td>Grafika komputerowa</td>
+    </tr>
+    <tr>
+        <td>11:30–13:00</td>
+        <td>Matematyka</td>
+        <td colspan="2" class="wspolny">Wykład wspólny: systemy operacyjne</td>
+        <td colspan="2" rowspan="2" class="konsultacje">Konsultacje dla obu grup</td>
+    </tr>
+    <tr>
+        <td>13:15–14:45</td>
+        <td>Matematyka</td>
+        <td>Język angielski</td>
+        <td>Projekt zespołowy</td>
+    </tr>
+    <tr>
+        <td colspan="6" class="przerwa">Przerwa obiadowa: 13:00–13:15</td>
+    </tr>
+</table>
+```
+
+CSS для всіх 4 взорів:
+
+```css
+table { border-collapse: collapse; margin-bottom: 30px; font-family: Arial; font-size: 13px; }
+td, th { border: 1px solid #333; padding: 6px 10px; text-align: center; }
+.tytul { background-color: #a9cbeb; }
+.weekend { background-color: #b8dcc6; }
+.wspolny { background-color: #dbe8cc; }
+.konsultacje { background-color: #e6dcf1; }
+.przerwa { background-color: #fff0c4; }
+```
+
+## Tabele wzór 2
+
+```html
+<table>
+    <tr>
+        <th colspan="7">WYNIKI ZALICZEŃ — SEMESTR ZIMOWY</th>
+    </tr>
+    <tr>
+        <th rowspan="2">Lp.</th>
+        <th rowspan="2">Student</th>
+        <th colspan="2">PROGRAMOWANIE</th>
+        <th colspan="2">BAZY DANYCH</th>
+        <th rowspan="2">Średnia</th>
+    </tr>
+    <tr>
+        <th>Test</th><th>Projekt</th>
+        <th>Test</th><th>Projekt</th>
+    </tr>
+    <tr><td>1</td><td>Anna Nowak</td><td>4</td><td>5</td><td>4</td><td>5</td><td>4,5</td></tr>
+    <tr><td>2</td><td>Jan Kowalski</td><td>3</td><td>4</td><td>5</td><td>4</td><td>4,0</td></tr>
+    <tr><td>3</td><td>Maria Lis</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4,75</td></tr>
+    <tr><td>4</td><td>Piotr Wójcik</td><td>4</td><td>3</td><td>4</td><td>4</td><td>3,75</td></tr>
+    <tr>
+        <th colspan="2">Wynik grupy</th>
+        <td colspan="2">Najwyższa ocena: 5</td>
+        <td colspan="2">Najwyższa ocena: 5</td>
+        <th>4,25</th>
+    </tr>
+</table>
+```
+
+## Tabele wzór 3
+
+```html
+<table>
+    <tr>
+        <th colspan="5">SKLEP KOMPUTEROWY — OFERTA</th>
+    </tr>
+    <tr>
+        <th>Kategoria</th><th>Produkt</th><th>Zdjęcie</th><th>Specyfikacja</th><th>Cena</th>
+    </tr>
+    <tr>
+        <th rowspan="2">Komputery</th>
+        <td>Laptop X</td>
+        <td><img src="laptop.png" alt="Laptop X" width="80"></td>
+        <td>
+            <table>
+                <tr><td>Procesor</td><td>Core i5</td></tr>
+                <tr><td>RAM</td><td>16 GB</td></tr>
+                <tr><td>Dysk</td><td>512 GB</td></tr>
+            </table>
+        </td>
+        <th>2 800 zł</th>
+    </tr>
+    <tr>
+        <td>Komputer Y</td>
+        <td><img src="komputer.png" alt="Komputer Y" width="80"></td>
+        <td>
+            <table>
+                <tr><td>Procesor</td><td>Ryzen 5</td></tr>
+                <tr><td>RAM</td><td>32 GB</td></tr>
+                <tr><td>Dysk</td><td>1 TB</td></tr>
+            </table>
+        </td>
+        <th>3 600 zł</th>
+    </tr>
+    <tr>
+        <th>Akcesoria</th>
+        <td>Myszka M</td>
+        <td><img src="myszka.png" alt="Myszka M" width="60"></td>
+        <td>
+            <table>
+                <tr><td>Łączność</td><td>bezprzewodowa</td></tr>
+                <tr><td>Kolor</td><td>czarny</td></tr>
+            </table>
+        </td>
+        <th>90 zł</th>
+    </tr>
+    <tr>
+        <th colspan="5">Dostawa gratis przy zamówieniu powyżej 3 000 zł</th>
+    </tr>
+</table>
+```
+
+## Tabele wzór 4
+
+```html
+<table>
+    <tr>
+        <th colspan="6">PROJEKT ZESPOŁOWY — HARMONOGRAM</th>
+    </tr>
     <tr>
         <th rowspan="2">Etap</th>
         <th colspan="4">TERMINY REALIZACJI</th>
@@ -222,343 +883,430 @@ CSS (уроки 13–19) розписаний найдетальніше, з п�
 </table>
 ```
 
----
-
-## 7. Таблиця в таблиці
+## Formularz przykład
 
 ```html
+<HTML>
+<HEAD>
+
+</HEAD>
+<BODY>
+<form enctype="text/plain" action="mailto:kgarwol@ur.edu.pl?subject=Moj pierwszy formularz" method="POST">
+<input type="text" name="recipient" value="DANE OSOBOWE">
+<table>
 <tr>
-    <td>Laptop X</td>
-    <td>
-        <table border="1">
-            <tr><td>Procesor</td><td>Core i5</td></tr>
-            <tr><td>RAM</td><td>16 GB</td></tr>
-        </table>
-    </td>
+<td>Imię: </td>
+<td><input type="text" name="imie"></td>
 </tr>
-```
-
-Нова таблиця пишеться **всередині** `td`. Для великої таблиці вона просто вміст однієї клітинки.
-
----
-
-## 8. Форма і текстові поля
-
-```html
-<form action="#" method="post" enctype="multipart/form-data">
-    <label for="imie">Imię:</label>
-    <input type="text" id="imie" name="imie">
+<tr>
+<td>Płeć:</td>
+<td>
+<select name="plec">
+<option>….Określ płeć…
+<option>Kobieta
+<option>Mężczyzna
+</select>
+</td>
+</tr>
+<tr>
+<td>Wiek:</td>
+<td>
+Do 20<input type="radio" value="mniej_20" name="wiek">
+Ponad 20<input type="radio" value="wiecej_20" name="wiek">
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<textarea NAME= "tresc"></textarea>
+</td>
+</tr>
+<tr><td colspan="2">
+<input type="submit" value="Prześlij"><input type="reset" value="Resetuj">
+</td>
+</tr>
+</table>
 </form>
+
+</BODY>
+</HTML>
 ```
 
-| Частина | Значення |
-| --- | --- |
-| `action="#"` | куди відправити; `#` = нікуди (для вправи) |
-| `method="post"` | дані йдуть приховано; `get` дописує їх до адреси |
-| `enctype="multipart/form-data"` | обов'язково, якщо у формі є файл |
-| `label for="x"` | підпис; `for` = `id` поля, буква в букву |
-| `id` | для зв'язку з label і для CSS |
-| `name` | під цією назвою дані йдуть на сервер |
-
-- Клік по тексту `label` ставить курсор у поле або галочку. Звичайний `<p>` цього не робить.
-- `id`, `name`, `for` без пробілів і польських літер (`haslo`, не `hasło`). У тексті label польські літери можна.
-
-| `type=` | Поле |
-| --- | --- |
-| `text` | текст |
-| `email` | e-mail, браузер перевіряє «@» |
-| `password` | пароль, крапки замість літер |
-| `tel` | телефон |
-| `url` | адреса сайту |
-| `number` | число |
-| `date` | календар |
-
-| Атрибут | Що робить |
-| --- | --- |
-| `value="..."` | текст уже стоїть у полі (domyślna wartość) |
-| `maxlength="15"` | не більше 15 символів |
-| `placeholder="..."` | сіра підказка, зникає при писанні |
-| `required` | обов'язкове поле (*) |
-| `size="30"` | ширина поля в символах |
-
----
-
-## 9. Radio і checkbox
+## Formularze zadanie 1
 
 ```html
-<!-- RADIO: однаковий name = одна група, вибір одного -->
-<input type="radio" id="zawodnik" name="udzial" value="zawodnik" checked>
-<label for="zawodnik">Zawodnik</label>
-<input type="radio" id="widz" name="udzial" value="widz">
-<label for="widz">Widz</label>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Formularze</title>
+    <style>
+        body     { font-family: Arial; }
+        fieldset { border: 4px solid black; width: 800px; }
+        legend   { font-size: 22px; font-weight: bold; }
+        b        { color: red; }
+        td       { vertical-align: top; padding: 10px 30px; }
+        .btn     { width: 200px; height: 45px; font-size: 20px; font-weight: bold;
+                   background: linear-gradient(white, black); }
+    </style>
+</head>
+<body>
 
-<!-- CHECKBOX: можна кілька -->
-<input type="checkbox" id="warsztaty" name="aktywnosci" value="warsztaty" checked>
-<label for="warsztaty">Warsztaty</label>
-<input type="checkbox" id="spotkanie" name="aktywnosci" value="spotkanie" disabled>
-<label for="spotkanie">Spotkanie — brak miejsc</label>
-```
-
-- Radio: **однаковий `name`** у всій групі, **різні `id`**, різні `value`. Різні `name` = можна вибрати всі (помилка).
-- `value` йде на сервер, людина бачить текст label.
-- `checked` = вибрано одразу (domyślnie zaznaczona). Пишеться словом, без `=`.
-- `disabled` на checkbox = не можна вибрати («brak miejsc»).
-
----
-
-## 10. Select
-
-```html
-<label for="gra">Gra:</label>
-<select id="gra" name="gra">
-    <optgroup label="Gry zespołowe">
-        <option value="cs2">Counter-Strike 2</option>
-        <option value="lol" selected>League of Legends</option>
-    </optgroup>
-    <optgroup label="Gry indywidualne">
-        <option value="szachy">Szachy</option>
-    </optgroup>
-</select>
-
-<label for="termin">Termin:</label>
-<select id="termin" name="termin" size="3">
-    <option value="pt">Piątek 15:00</option>
-    <option value="sb">Sobota 10:00</option>
-    <option value="nd">Niedziela 10:00</option>
-</select>
-```
-
-- `optgroup label="..."` = жирний підпис групи, вибрати його не можна.
-- Без `size` список випадний, з `size="3"` розгорнутий (видно 3 рядки).
-- `multiple` = можна вибрати кілька (з Ctrl).
-- **`selected` для `option`, `checked` для radio і checkbox.** Плутати не можна.
-
----
-
-## 11. Textarea readonly disabled файл кнопки fieldset
-
-```html
+<form>
 <fieldset>
-    <legend>6. Informacje dodatkowe</legend>
+    <legend align="right">Imię i nazwisko</legend>
 
-    <label for="opis">Opis:</label><br>
-    <textarea id="opis" name="opis" rows="6" cols="50"></textarea>
+    <table>
+        <tr>
+            <!-- LEWA STRONA -->
+            <td>
+                <b>Wybierz kierunek na którym studiujesz:</b><br>
+                <select size="9">
+                    <optgroup label="Politechnika Rzeszowska">
+                        <option>Informatyka</option>
+                        <option>Lotnictwo</option>
+                    </optgroup>
+                    <optgroup label="Uniwersytet Rzeszowski">
+                        <option>Socjologia</option>
+                        <option selected>Informatyka</option>
+                    </optgroup>
+                    <optgroup label="Wyższa Szkoła Informatyki i Zarządzania">
+                        <option>Dziennikarstwo</option>
+                        <option>Marketing internetowy</option>
+                    </optgroup>
+                </select>
+                <br><br>
 
-    <label for="wydarzenie">Wydarzenie:</label>
-    <input type="text" id="wydarzenie" name="wydarzenie" value="LEVEL UP" readonly>
+                <b>Czym się interesujesz:</b><br>
+                <input type="checkbox"> Sztuka<br>
+                <input type="checkbox"> Informatyka<br>
+                <input type="checkbox"> Sport<br><br>
 
-    <label for="stanowisko">Numer stanowiska:</label>
-    <input type="text" id="stanowisko" name="stanowisko" value="Przydziela organizator" disabled>
+                <b>Płeć:</b><br>
+                <input type="radio" name="plec"> Kobieta<br><br>
+                <input type="radio" name="plec"> Mężczyzna
+            </td>
 
-    <label for="awatar">Awatar (JPEG lub GIF):</label>
-    <input type="file" id="awatar" name="awatar" accept="image/jpeg, image/gif">
+            <!-- PRAWA STRONA -->
+            <td>
+                <b>Napisz coś o sobie:</b><br>
+                <textarea rows="6" cols="45" readonly>Chciałbyś coś napisać ale nie możesz ;)</textarea>
+                <br><br>
 
-    <input type="submit" value="Wyślij">
-    <input type="reset" value="Wyczyść">
+                <b>Wpisz hasło:</b><br>
+                <input type="password" disabled>
+                <br><br><br>
+
+                <input type="reset" value="Wyczyść" class="btn"><br><br>
+                <input type="submit" value="Wyślij" class="btn">
+            </td>
+        </tr>
+    </table>
+
 </fieldset>
+</form>
+
+</body>
+</html>
 ```
 
-| | `readonly` | `disabled` |
-| --- | --- | --- |
-| Вигляд | як звичайне поле | сіре |
-| Змінити | ні | ні |
-| Клікнути, виділити | так | ні |
-| **Відправляється** | **так** | **ні** |
+## Formularz zadanie 2
 
-- `fieldset` малює рамку, `legend` ставить назву на рамку. `<legend align="right">` = назва справа.
-- `textarea` закривається. Початковий текст пишеться між тегами: перший рядок одразу після `>`, наступні без відступу. `rows` = висота в рядках, `cols` = ширина в символах.
-- `accept` через скісну риску: `image/jpeg`, не `image.jpeg`; `gif`, не `gift`.
-- `reset` повертає **початковий** стан (`value`, `checked`, `selected`), а не чистить усе.
-- `value` кнопки = напис на ній.
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Formularz 2</title>
+    <style>
+        body     { font-family: Verdana; font-size: 13px; color: #333; }
+        fieldset { border: 3px solid black; width: 850px; }
+        legend   { font-size: 16px; font-weight: bold; }
+        th       { color: navy; text-align: left; border-bottom: 1px solid #ccc; padding-top: 20px; }
+        .opis    { text-align: right; vertical-align: top; }
+        td       { padding: 3px 5px; }
+    </style>
+</head>
+<body>
 
----
+<p>Pola zaznaczone gwiazdką (*) są obowiązkowe.</p>
 
-## 12. Турнір структура
+<form>
+<fieldset>
+    <legend align="right">FORMULARZ</legend>
 
-| `legend` | Вміст |
-| --- | --- |
-| 1. Dane uczestnika | imię i nazwisko, e-mail, pseudonim з `maxlength="15"`, uczelnia з `value="Uniwersytet Rzeszowski"` |
-| 2. Wybór rozgrywek | `select` з 2 `optgroup`, щонайменше 6 ігор |
-| 3. Forma udziału | radio Zawodnik (`checked`), Rezerwowy, Widz, один `name` |
-| 4. Dodatkowe aktywności | checkbox: Warsztaty (`checked`), Konkurs, Testowanie, Spotkanie (`disabled`, «brak miejsc») |
-| 5. Informacje organizacyjne | `select` з `size="3"`, Wydarzenie `readonly`, Numer stanowiska `disabled` |
-| 6. Informacje dodatkowe | `textarea` з `rows="6" cols="50"`, файл з `accept` |
-| 7. Regulamin i zgłoszenie | `textarea readonly` з правилами, checkbox «Akceptuję», submit, reset |
+    <table>
+        <!-- ===== 1. DANE IDENTYFIKACYJNE  |  OSOBA KONTAKTOWA ===== -->
+        <tr>
+            <th colspan="2">dane identyfikacyjne</th>
+            <th colspan="2">osoba kontaktowa</th>
+        </tr>
+        <tr>
+            <td class="opis">Firma*</td>     <td><input type="text" required></td>
+            <td class="opis">Nazwisko*</td>  <td><input type="text" size="30" required></td>
+        </tr>
+        <tr>
+            <td class="opis">Ulica</td>      <td><input type="text"></td>
+            <td class="opis">Imię*</td>      <td><input type="text" size="30" required></td>
+        </tr>
+        <tr>
+            <td class="opis">Miejscowość</td><td><input type="text"></td>
+            <td class="opis">Telefon*</td>   <td><input type="tel" required></td>
+        </tr>
+        <tr>
+            <td class="opis">Kod pocztowy</td><td><input type="text" size="15"></td>
+            <td class="opis">Kraj*</td>
+            <td>
+                <select required>
+                    <option value="">wybierz</option>
+                    <option>Polska</option>
+                    <option>Ukraina</option>
+                    <option>Niemcy</option>
+                    <option>Czechy</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td class="opis">NIP</td>        <td><input type="text" size="15"></td>
+            <td class="opis">Telefon kom.</td><td><input type="tel"></td>
+        </tr>
+        <tr>
+            <td class="opis">WWW</td>        <td><input type="url"></td>
+            <td class="opis">Faks</td>       <td><input type="tel"></td>
+        </tr>
+        <tr>
+            <td></td><td></td>
+            <td class="opis">E-mail*</td>    <td><input type="email" size="30" required></td>
+        </tr>
 
-У `form`: `action="#" method="post" enctype="multipart/form-data"`. Над формою `h1` з назвою турніру.
+        <!-- ===== 2. INFORMACJE DODATKOWE  |  MOJA GŁÓWNA BRANŻA ===== -->
+        <tr>
+            <th colspan="2">informacje dodatkowe</th>
+            <th colspan="2">moja główna branża to</th>
+        </tr>
+        <tr>
+            <td class="opis">Zakupy</td>
+            <td>
+                <input type="radio" name="zakupy" checked> detaliczne<br>
+                <input type="radio" name="zakupy"> hurtowe
+            </td>
+            <td></td>
+            <td rowspan="2" style="vertical-align: top;">
+                <input type="radio" name="branza" checked> GSM<br>
+                <input type="radio" name="branza"> RTV<br>
+                <input type="radio" name="branza"> komputerowa<br>
+                <input type="radio" name="branza"> materiały eksploatacyjne do drukarek<br>
+                <input type="radio" name="branza"> inna <input type="text">
+            </td>
+        </tr>
+        <tr>
+            <td class="opis">Prowadzę</td>
+            <td>
+                <input type="checkbox"> hurtownię<br>
+                <input type="checkbox"> salon<br>
+                <input type="checkbox"> sklep<br>
+                <input type="checkbox"> punkt z akcesoriami GSM<br>
+                <input type="checkbox"> inny <input type="text">
+            </td>
+            <td></td>
+        </tr>
 
----
+        <!-- ===== 3. DANE KONFIGURACYJNE ===== -->
+        <tr>
+            <th colspan="2">dane konfiguracyjne</th>
+        </tr>
+        <tr>
+            <td class="opis">Login*</td>         <td><input type="text" size="30" required></td>
+        </tr>
+        <tr>
+            <td class="opis">Hasło*</td>         <td><input type="password" size="30" required></td>
+        </tr>
+        <tr>
+            <td class="opis">Powtórz Hasło*</td> <td><input type="password" size="30" required></td>
+        </tr>
+    </table>
 
-## 13. Підключення CSS і селектори
+</fieldset>
+</form>
 
-HTML каже, **що** є на сторінці, CSS каже, **як** воно виглядає. Кожне CSS-завдання: спочатку **що змінити** (селектор), потім **як** (властивості).
-
-### Як підключити
-
-| Спосіб | Код | Коли |
-| --- | --- | --- |
-| **Окремий файл** (головний) | у `head`: `<link rel="stylesheet" href="style.css">` | у всіх завданнях з «arkusz stylów», «plik style.css» |
-| Тег style | у `head`: `<style> p { color: red; } </style>` | швидко, все в одному файлі |
-| Атрибут style | `<p style="color: red;">` | один елемент; найсильніший, але не радять |
-
-- У файлі `.css` **немає жодних тегів**, тільки правила.
-- Назва в `href` = назва файлу, буква в букву: `style.css` ≠ `styles.css` ≠ `style1.css`.
-- Обидва файли в одній папці. Зберігати **обидва** (Ctrl+S). Відкривати в браузері `.html`.
-- Сторінка без стилів (чорний Times на білому) = перевір `href` і чи збережений CSS.
-
-### Будова правила
-
-```css
-selektor {
-    właściwość: wartość;
-    właściwość: wartość;
-}
-/* komentarz */
+</body>
+</html>
 ```
 
-- Після властивості `:`, після значення `;`.
-- Пропущена `;` або `}` ламає наступне правило.
-- Число й одиниця разом: `20px`, не `20 px`.
+## Turniej gier
 
-### Селектори
+```html
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Turniej LEVEL UP</title>
+</head>
+<body>
 
-| Селектор | У HTML | Кого вибирає |
-| --- | --- | --- |
-| `p` | `<p>` | усі абзаци |
-| `.karta` | `class="karta"` (без крапки) | усі елементи з цим класом |
-| `#tytul` | `id="tytul"` (без решітки) | один елемент з цим id |
-| `h1, h2` | — | і h1, і h2 (кома = «і») |
-| `.karta h2` | `h2` всередині `.karta` | лише `h2`, що лежать **всередині** картки (пробіл = «всередині») |
-| `.karta.zajeta` | `class="karta zajeta"` | елемент з **обома** класами (без пробілу) |
-| `a.maly` | `<a class="maly">` | посилання з класом maly |
-| `p[type]` | `<p type="...">` | абзаци з атрибутом type |
-| `p[type="b"]` | `<p type="b">` | абзаци з type="b" |
-| `a:hover` | — | посилання під мишкою |
-| `p::first-letter` | — | перша літера абзацу |
-| `*` | — | усі елементи |
+<h1>Studencki Turniej Gier „LEVEL UP”</h1>
+<p>Formularz zgłoszeniowy.</p>
 
-Як підібрати селектор:
+<form action="#" method="post" enctype="multipart/form-data">
 
-1. Усе одного виду (усі абзаци, усі клітинки) → тег: `p`, `td`.
-2. Кілька конкретних (усі картки, другий абзац) → дай у HTML `class="..."`, у CSS `.klasa`.
-3. Один унікальний → `id="..."` і `#id`.
-4. Щось усередині чогось → `.karta h2`, `.dom td`. Спершу перевір у HTML, що елемент справді лежить усередині.
+    <fieldset>
+        <legend>1. Dane uczestnika</legend>
+        <label for="imie_nazwisko">Imię i nazwisko:</label>
+        <input type="text" id="imie_nazwisko" name="imie_nazwisko"><br>
 
-### Хто перемагає
+        <label for="email">Adres e-mail:</label>
+        <input type="email" id="email" name="email"><br>
 
-1. `style="..."` в HTML.
-2. `#id`.
-3. `.klasa`, `[атрибут]`, `:hover`.
-4. Тег: `p`, `td`.
-5. При рівній силі перемагає те, що **нижче** у файлі.
+        <label for="pseudonim">Pseudonim gracza (maks. 15 znaków):</label>
+        <input type="text" id="pseudonim" name="pseudonim" maxlength="15"><br>
 
-```css
-p      { color: navy; }   /* усі абзаци сині */
-.wazne { color: red; }    /* class="wazne" червоні: клас сильніший */
-#tytul { color: green; }  /* id ще сильніший */
+        <label for="uczelnia">Uczelnia:</label>
+        <input type="text" id="uczelnia" name="uczelnia" value="Uniwersytet Rzeszowski">
+    </fieldset>
+
+    <fieldset>
+        <legend>2. Wybór rozgrywek</legend>
+        <label for="gra">Gra:</label>
+        <select id="gra" name="gra">
+            <optgroup label="Gry zespołowe">
+                <option value="cs2">Counter-Strike 2</option>
+                <option value="lol">League of Legends</option>
+                <option value="valorant">Valorant</option>
+            </optgroup>
+            <optgroup label="Gry indywidualne">
+                <option value="tetris">Tetris</option>
+                <option value="fifa">EA FC</option>
+                <option value="szachy">Szachy</option>
+            </optgroup>
+        </select>
+    </fieldset>
+
+    <fieldset>
+        <legend>3. Forma udziału</legend>
+        <input type="radio" id="zawodnik" name="udzial" value="zawodnik" checked>
+        <label for="zawodnik">Zawodnik</label>
+        <input type="radio" id="rezerwowy" name="udzial" value="rezerwowy">
+        <label for="rezerwowy">Rezerwowy</label>
+        <input type="radio" id="widz" name="udzial" value="widz">
+        <label for="widz">Widz</label>
+    </fieldset>
+
+    <fieldset>
+        <legend>4. Dodatkowe aktywności</legend>
+        <input type="checkbox" id="warsztaty" name="aktywnosci" value="warsztaty" checked>
+        <label for="warsztaty">Warsztaty tworzenia gier</label><br>
+        <input type="checkbox" id="konkurs" name="aktywnosci" value="konkurs">
+        <label for="konkurs">Konkurs wiedzy</label><br>
+        <input type="checkbox" id="testowanie" name="aktywnosci" value="testowanie">
+        <label for="testowanie">Testowanie sprzętu</label><br>
+        <input type="checkbox" id="spotkanie" name="aktywnosci" value="spotkanie" disabled>
+        <label for="spotkanie">Spotkanie z twórcą gier — brak miejsc</label>
+    </fieldset>
+
+    <fieldset>
+        <legend>5. Informacje organizacyjne</legend>
+        <label for="termin">Dostępne terminy:</label><br>
+        <select id="termin" name="termin" size="3">
+            <option value="pt15">Piątek godz. 15:00</option>
+            <option value="sb10">Sobota godz. 10:00</option>
+            <option value="nd10">Niedziela godz. 10:00</option>
+        </select><br>
+
+        <label for="wydarzenie">Wydarzenie:</label>
+        <input type="text" id="wydarzenie" name="wydarzenie" value="LEVEL UP" readonly><br>
+
+        <label for="stanowisko">Numer stanowiska:</label>
+        <input type="text" id="stanowisko" name="stanowisko" value="Przydziela organizator" disabled>
+    </fieldset>
+
+    <fieldset>
+        <legend>6. Informacje dodatkowe</legend>
+        <label for="doswiadczenie">Opisz swoje doświadczenie w grach:</label><br>
+        <textarea id="doswiadczenie" name="doswiadczenie" rows="6" cols="50"></textarea><br>
+
+        <label for="awatar">Awatar (JPEG lub GIF):</label>
+        <input type="file" id="awatar" name="awatar" accept="image/jpeg, image/gif">
+    </fieldset>
+
+    <fieldset>
+        <legend>7. Regulamin i zgłoszenie</legend>
+        <label for="regulamin">Regulamin:</label><br>
+        <textarea id="regulamin" name="regulamin" rows="4" cols="60" readonly>1. Graj fair play i szanuj innych uczestników.
+2. Każdy uczestnik może zgłosić tylko jeden pseudonim gracza.
+3. Staw się na miejscu rozgrywek co najmniej 15 minut przed rozpoczęciem.</textarea><br>
+
+        <input type="checkbox" id="akceptuje" name="akceptuje" value="tak">
+        <label for="akceptuje">Akceptuję regulamin.</label><br>
+
+        <input type="submit" value="Wyślij zgłoszenie">
+        <input type="reset" value="Przywróć ustawienia początkowe">
+    </fieldset>
+
+</form>
+
+</body>
+</html>
 ```
 
-### Успадкування
+## CSS ćwiczenia 1
 
-Шрифт і колір з `body` переходять на весь текст. Загальне пишемо в `body`, окремим елементам міняємо лише відмінне. Рамки, фон і відступи **не** успадковуються.
+cwiczenie.html
 
-### div і span
+```html
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS ćwiczenia</title>
+    <link rel="stylesheet" href="cwiczenie.css">
+</head>
+<body>
 
-| | `div` | `span` |
-| --- | --- | --- |
-| Тип | блоковий: на всю ширину, з нового рядка | рядковий: всередині тексту |
-| Навіщо | згрупувати кілька елементів (картка) | виділити кілька слів |
-| Приклад | `<div class="karta">...</div>` | `<p>Dziś <span class="rozowy">pośladki</span></p>` |
+    <p class="pierwszy">To jest akapit pierwszy.</p>
+    <p class="drugi">Akapit drugi</p>
 
-Самі по собі нічого не показують, вигляд дає CSS через клас.
+    <table class="dom">
+        <tr>
+            <td colspan="2"></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>
+                <table class="okno">
+                    <tr><td></td><td></td></tr>
+                    <tr><td></td><td></td></tr>
+                </table>
+            </td>
+            <td rowspan="2"></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+        </tr>
+    </table>
 
----
+    <ol class="lista">
+        <li>Pierwsza pozycja</li>
+        <li>Druga pozycja
+            <ul>
+                <li>Pierwsza pozycja</li>
+                <li>Druga pozycja</li>
+            </ul>
+        </li>
+        <li>Trzecia pozycja</li>
+    </ol>
 
-## 14. Шрифти й текст
+    <p>Link pierwszy:</p>
+    <a href="https://www.google.com" class="link1">Link pierwszy</a>
 
-| У завданні | CSS | Значення |
-| --- | --- | --- |
-| czcionka, krój pisma | `font-family` | `Verdana`, `Arial`, `"Times New Roman"` (кілька слів = лапки) |
-| rozmiar | `font-size` | `12px`, `20pt`, `1.5em` |
-| kolor | `color` | `red`, `navy`, `#333` |
-| pogrubienie | `font-weight` | `bold` / `normal` |
-| kursywa, pochylony | `font-style` | `italic` / `normal` |
-| kapitaliki | `font-variant` | `small-caps` |
-| wielkie / małe litery | `text-transform` | `uppercase` / `lowercase` / `capitalize` |
-| podkreślenie / brak podkreślenia | `text-decoration` | `underline` / `none` |
-| wyrównanie | `text-align` | `left` / `center` / `right` / `justify` |
-| wcięcie pierwszego wiersza | `text-indent` | `30px` |
-| odstęp między literami | `letter-spacing` | `5px` |
-| odstęp między słowami | `word-spacing` | `20px` |
-| interlinia | `line-height` | `1.6` |
-| cień tekstu | `text-shadow` | `2px 2px 4px gray` |
+    <p>Link drugi:</p>
+    <a href="https://www.wikipedia.org" class="link2">Link drugi</a>
 
-| Польською | CSS |
-| --- | --- |
-| czerwony | `red` |
-| niebieski | `blue` |
-| granatowy | `navy` |
-| zielony | `green` |
-| żółty | `yellow` |
-| czarny / biały | `black` / `white` |
-| szary | `gray` |
-| różowy | `pink`, `hotpink` |
-| pomarańczowy | `orange` |
-| fioletowy | `purple` |
-
-```css
-body {
-    font-family: Verdana;
-    font-size: 12px;
-    color: navy;
-}
-
-h1 {
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 5px;
-    text-shadow: 2px 2px 4px gray;
-}
-
-.pierwszy {
-    font-family: Arial;
-    font-size: 20px;
-    color: black;
-}
-
-.drugi {
-    font-family: "Times New Roman";
-    font-size: 200px;
-}
-
-p::first-letter {
-    font-size: 40px;
-    color: blue;
-}
-
-.rozowy {
-    color: hotpink;
-    font-weight: bold;
-}
+</body>
+</html>
 ```
 
-- `text-shadow: 2px 2px 4px gray` = вправо, вниз, розмиття, колір.
-- `text-indent` зсуває лише **перший** рядок.
-- Якщо `body` синій, а один абзац має бути чорним, дай йому клас з `color: black`.
-
----
-
-## 15. Фон картинка градієнт
-
-| У завданні | CSS | Значення |
-| --- | --- | --- |
-| tło, kolor tła | `background-color` | `pink`, `#fde4ec` |
-| tło: obrazek | `background-image` | `url("tlo.jpg")` |
-| bez powtarzania | `background-repeat` | `no-repeat` |
-| na środku | `background-position` | `center` |
-| zablokowany | `background-attachment` | `fixed` |
-| na cały ekran | `background-size` | `cover` |
-| gradient | `background` | `linear-gradient(...)` |
+cwiczenie.css
 
 ```css
 body {
@@ -566,152 +1314,49 @@ body {
     background-repeat: no-repeat;
     background-position: center;
     background-attachment: fixed;
-}
-```
-
-- `tlo.jpg` лежить **у тій самій папці**. `.jpg` ≠ `.png`.
-- Без `no-repeat` картинка повторюється плиткою.
-- `fixed` = гортаєш сторінку, картинка стоїть.
-
-```css
-/* зверху вниз (кнопки formularze_zadanie_1) */
-background: linear-gradient(white, black);
-
-/* зліва направо */
-background: linear-gradient(to right, pink, hotpink);
-
-/* під кутом */
-background: linear-gradient(45deg, pink, purple);
-
-/* круглий: біла пляма 25% зліва, 70% зверху */
-background: radial-gradient(circle at 25% 70%, white, gray);
-```
-
-- Для градієнта `background`, **не** `background-color`.
-- Темний фон = світлий `color` тексту, і навпаки.
-
----
-
-## 16. Margin padding border
-
-```text
-+-------- margin (зовнішній, від сусідів) --------+
-|  +--------- border (рамка) ---------------+     |
-|  |  +--- padding (внутрішній) ---+        |     |
-|  |  |          текст              |        |     |
-|  |  +----------------------------+        |     |
-|  +----------------------------------------+     |
-+-------------------------------------------------+
-```
-
-| У завданні | CSS | Приклад |
-| --- | --- | --- |
-| oddalony od lewego / górnego marginesu | `margin-left`, `margin-top` | `margin-left: 10px;` |
-| odstęp między elementami | `margin` | `margin: 20px;` |
-| tekst nie przylega do krawędzi | `padding` | `padding: 15px;` |
-| obramowanie | `border` | `border: 2px solid black;` |
-| lewe obramowanie | `border-left` | `border-left: 5px solid green;` |
-| kolor lewego obramowania | `border-left-color` | `border-left-color: orange;` |
-| zaokrąglone rogi | `border-radius` | `border-radius: 10px;` |
-| szerokość / wysokość | `width` / `height` | `width: 80px;` |
-| cień ramki | `box-shadow` | `box-shadow: 0 2px 6px gray;` |
-
-`border: 4px dashed black;` = товщина, тип, колір.
-
-| Тип | Вигляд |
-| --- | --- |
-| `solid` | суцільна |
-| `dashed` | пунктир рисками |
-| `dotted` | крапки |
-| `double` | подвійна |
-| `none` | без рамки |
-
-| Запис | Значення |
-| --- | --- |
-| `padding: 10px;` | з усіх 4 боків |
-| `padding: 10px 20px;` | верх і низ 10, ліво і право 20 |
-| `margin: 0 0 5px 0;` | верх, право, низ, ліво (за годинниковою) |
-| `margin: auto;` | по центру |
-
-```css
-body {
-    margin: 0;
+    font-family: Verdana;
+    font-size: 12px;
+    color: navy;
 }
 
-.karta {
-    background-color: white;
-    border: 1px solid #c2cbd4;
-    border-left: 5px solid green;
-    padding: 16px;
+.pierwszy {
+    font-family: Arial;
+    font-size: 20px;
+    color: black;
+    margin-left: 10px;
+    margin-top: 10px;
 }
 
-.karta h2 {
-    margin: 0 0 8px 0;
+.drugi {
+    font-family: "Times New Roman";
+    font-size: 200px;
+    margin-left: 0px;
+    margin-top: 0px;
 }
 
-.zajeta {
-    background-color: #fff3e7;
-    border-left-color: #a24c21;
-}
-
-table {
+.dom {
+    border: 5px dashed black;
     border-collapse: collapse;
 }
 
-td, th {
-    border: 1px solid black;
-    padding: 6px;
+.dom td {
+    background-color: red;
+    border: 4px dashed black;
+    width: 80px;
+    height: 90px;
 }
 
 .okno {
     margin: auto;
 }
-```
 
-- `border-left` пишеться **після** `border`, щоб перебити ліву сторону.
-- `border-collapse: collapse` склеює подвійні рамки таблиці.
-- `padding` = місце **всередині** рамки (фон росте), `margin` = відстань **від сусідів**.
+.okno td {
+    background-color: yellow;
+    border: 3px solid black;
+    width: 25px;
+    height: 35px;
+}
 
----
-
-## 17. Посилання і списки в CSS
-
-| У завданні | CSS | Коли діє |
-| --- | --- | --- |
-| przed najechaniem | `a:link` | ще не клікали |
-| po najechaniu, link kliknięty | `a:visited` | вже відкривали |
-| w trakcie najechania | `a:hover` | мишка над посиланням |
-| podczas kliknięcia | `a:active` | у момент натискання |
-
-```css
-a:link    { color: navy; }
-a:visited { color: gray; text-decoration: none; }
-a:hover   { color: hotpink; text-decoration: none; }
-a:active  { color: red; }
-```
-
-- Порядок завжди **L-V-H-A**: `:link`, `:visited`, `:hover`, `:active`.
-- `text-decoration: none` = brak podkreślenia.
-- У `:visited` браузер застосовує лише колір (захист приватності).
-
-```html
-<a href="https://www.google.com" class="link1">Link pierwszy</a>
-<a href="https://www.wikipedia.org" class="link2">Link drugi</a>
-```
-
-```css
-.link1:link    { font-family: Verdana; font-size: 20px; color: red; }
-.link1:visited { font-family: Verdana; font-size: 20px; color: gray; text-decoration: none; }
-.link1:hover   { font-family: Verdana; font-size: 100px; color: blue; }
-
-.link2:link    { font-family: Verdana; font-size: 100px; color: blue; }
-.link2:visited { font-family: Verdana; font-size: 20px; color: gray; text-decoration: none; }
-.link2:hover   { font-family: Arial; font-size: 20px; color: green; }
-```
-
-`:hover` працює на будь-якому елементі: `.karta:hover { background-color: #ffe0ec; }`.
-
-```css
 .lista li {
     color: red;
     font-weight: bold;
@@ -723,118 +1368,304 @@ a:active  { color: red; }
     font-style: italic;
     list-style-type: disc;
 }
+
+.link1:link    { font-family: Verdana; font-size: 20px; color: red; }
+.link1:visited { font-family: Verdana; font-size: 20px; color: gray; text-decoration: none; }
+.link1:hover   { font-family: Verdana; font-size: 100px; color: blue; }
+
+.link2:link    { font-family: Verdana; font-size: 100px; color: blue; }
+.link2:visited { font-family: Verdana; font-size: 20px; color: gray; text-decoration: none; }
+.link2:hover   { font-family: Arial; font-size: 20px; color: green; }
 ```
 
-| `list-style-type` | Значок |
-| --- | --- |
-| `disc` | заповнена крапка |
-| `circle` | кружечок |
-| `square` | квадратик |
-| `decimal` | 1, 2, 3 |
-| `lower-alpha` / `upper-roman` | a, b, c / I, II, III |
-| `none` | без значків |
+## CSS ćwiczenia 2
 
-```css
-nav ul      { list-style-type: none; }
-nav ul li   { display: inline; margin-right: 20px; }
-nav ul li a { color: white; text-decoration: none; }
-```
-
-`display: inline` ставить пункти в один рядок.
-
----
-
-## 18. Семантичні теги і viewport
-
-| Тег | Що це | Старий аналог |
-| --- | --- | --- |
-| `header` | шапка | `div id="NAGLOWEK"` |
-| `nav` | меню | `div id="MENU"` |
-| `main` | головний вміст (один на сторінку) | `div id="TRESC"` |
-| `section` | тематичний розділ | — |
-| `article` | самостійний шматок, картка | — |
-| `aside` | додаткова інформація збоку | `div id="INFORMACJE"` |
-| `footer` | низ: автор, © | `div id="STOPKA"` |
-
-Навіщо: код зрозуміліший людині, пошуковикам і програмам для незрячих.
-
-```html
-<meta name="viewport" content="width=device-width, initial-scale=1">
-```
-
-Без нього телефон показує сторінку зменшеною, і `@media` не працює як треба.
-
-**Теорія RWD з лекції:**
-
-- RWD = одна сторінка сама підлаштовується під ширину екрана. Автор поняття: Ethan Marcotte.
-- 3 техніки: CSS3 Media Queries, еластичні розміри (`%`, `em`), JavaScript (Modernizr).
-- Breakpoints = ширини, на яких змінюється розкладка (480, 700, 1024px).
-- Плюси: одна версія й одна адреса для всіх пристроїв, гнучкість. Google рекомендує RWD.
-- Мінуси: більше даних на телефоні, старі браузери без CSS3, довге тестування.
-
----
-
-## 19. Grid і media готовий шаблон
-
-Перевірено: при 375 і 699px картки одна під одною, з 700px три в рядок.
-
-**index.html**
+index.html
 
 ```html
 <!DOCTYPE html>
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Trener – dostępność sal</title>
-    <link rel="stylesheet" href="style.css">
+    <title>CSS ćwiczenia 2</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+
+<i>Tekst pochyły</i>, Zwykły tekst
+
+<div>
+    <span>Tekst w ramach DIV i SPAN</span> Tekst w ramach tylko DIV
+    <p><span class="poczatek">Początek</span> Element blokowy w DIV <span class="koniec">Koniec</span></p>
+</div>
+
+<p><span class="poczatek">Początek</span> akapit bez type <span class="koniec">Koniec</span></p>
+<p type="a"><span class="poczatek">Początek</span> Akapit z type <span class="koniec">Koniec</span></p>
+<p type="b"><span class="poczatek">Początek</span> Akapit z type <span class="koniec">Koniec</span></p>
+<p type="b"><span class="poczatek">Początek</span> Akapit z type <span class="koniec">Koniec</span></p>
+<p><span class="poczatek">Początek</span> Tekst pierwszej lini<br>Tekst drugiej lini <span class="koniec">Koniec</span></p>
+
+</body>
+</html>
+```
+
+styl.css
+
+```css
+html {
+    background-color: #444;
+}
+
+body {
+    background: radial-gradient(circle at 25% 70%, white, gray);
+    color: blue;
+    min-height: 500px;
+}
+
+div {
+    background-color: blue;
+    color: black;
+}
+
+div span {
+    color: white;
+}
+
+p {
+    color: black;
+    font-variant: small-caps;
+    letter-spacing: 6px;
+    word-spacing: 50px;
+    text-indent: 330px;
+    text-shadow: 4px 6px 6px gray;
+}
+
+p::first-letter {
+    font-size: 40px;
+    color: blue;
+}
+
+.poczatek {
+    color: red;
+    text-transform: uppercase;
+}
+
+.koniec {
+    color: pink;
+    text-transform: uppercase;
+}
+
+div .koniec {
+    color: white;
+}
+
+p[type] {
+    color: red;
+}
+
+p[type="b"] {
+    color: yellow;
+}
+```
+
+## Pracownie
+
+index.html
+
+```html
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <!-- Dzięki temu szerokość układu na telefonie odpowiada szerokości jego ekranu. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dostępność pracowni komputerowych</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Dostępność pracowni</h1>
+    <p>Stan na godz. 10.00</p>
+  </header>
+
+  <!-- Element pracownie odpowiada za układ kart. Każdy article opisuje jedną salę. -->
+  <main class="pracownie">
+    <article class="karta">
+      <h2>Sala B12</h2>
+      <p>Programowanie</p>
+      <p class="stanowiska">Liczba stanowisk: 18</p>
+      <p class="status">Wolna</p>
+    </article>
+
+    <!-- Dwie klasy oddzielone spacją: wspólna dla kart i dodatkowa dla zajętej sali. -->
+    <article class="karta zajeta">
+      <h2>Sala B14</h2>
+      <p>Grafika komputerowa</p>
+      <p class="stanowiska">Liczba stanowisk: 12</p>
+      <p class="status">Trwają zajęcia</p>
+    </article>
+
+    <article class="karta">
+      <h2>Sala C03</h2>
+      <p>Sieci komputerowe</p>
+      <p class="stanowiska">Liczba stanowisk: 16</p>
+      <p class="status">Wolna</p>
+    </article>
+  </main>
+</body>
+</html>
+```
+
+style.css
+
+```css
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.4;
+  color: #1e3049;
+  background-color: #eef2f6;
+}
+
+header {
+  padding: 24px 4%;
+  color: white;
+  background-color: #203759;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+header p {
+  margin: 10px 0 0;
+  color: #dde8f5;
+}
+
+/* Podstawowy układ: jedna kolumna. Właściwość gap określa odstęp między kartami. */
+.pracownie {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 24px 4%;
+}
+
+/* Klasa karta określa wspólny wygląd wszystkich trzech sal. */
+.karta {
+  padding: 16px;
+  background-color: white;
+  border: 1px solid #c2cbd4;
+  border-left: 5px solid #21634f;
+}
+
+.karta h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.karta p {
+  margin: 4px 0 0;
+}
+
+.stanowiska {
+  color: #405067;
+}
+
+.karta .status {
+  margin-top: 12px;
+  font-weight: bold;
+  color: #21634f;
+}
+
+/* Karta z dodatkową klasą zajeta zachowuje wspólny układ, ale zmienia kolory. */
+.zajeta {
+  background-color: #fff3e7;
+  border-left-color: #a24c21;
+}
+
+.zajeta .status {
+  color: #a24c21;
+}
+
+/* Od 700 px te same trzy karty zajmują trzy równe kolumny. */
+@media (min-width: 700px) {
+  .pracownie {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+}
+```
+
+## Szablon responsywny
+
+szablon_responsywny.html
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Moja Strona</title>
+    <meta name="description" content="Opis Mojej Strony">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css"> <!-- Łączenie z plikiem CSS -->
 </head>
 <body>
 
     <header>
-        <h1>Trener</h1>
-        <p>Dostępność sal treningowych</p>
+        <h1>Logo / Nagłówek</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Strona Główna</a></li>
+                <li><a href="#">O Nas</a></li>
+                <li><a href="#">Usługi</a></li>
+                <li><a href="#">Kontakt</a></li>
+            </ul>
+        </nav>
     </header>
 
-    <main class="sale">
-        <article class="karta">
-            <h2>Cardio</h2>
-            <p>Bieżnie, rowery</p>
-            <p class="status">Wolna</p>
-        </article>
-        <article class="karta">
-            <h2>Wolne ciężary</h2>
-            <p>Sztangi, hantle</p>
-            <p class="status">Wolna</p>
-        </article>
-        <article class="karta zajeta">
-            <h2>Strefa Glute</h2>
-            <p>Hip thrust, odwodzenie</p>
-            <p class="status">Trwają zajęcia</p>
-        </article>
+    <main>
+        <section>
+            <h2>Sekcja 1</h2>
+            <p>Tu umieść tekst, obrazy lub inne elementy.</p>
+        </section>
+
+        <section>
+            <h2>Sekcja 2</h2>
+            <p>Inna sekcja na stronie.</p>
+        </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Trener</p>
+        <p>&copy; 2023 Szablon strony resposywnej.</p>
     </footer>
 
 </body>
 </html>
 ```
 
-**style.css**
+styles.css
 
 ```css
-body {
+/* Resetowanie domyślnych styli */
+body, h1, h2, h3, h4, h5, h6, p, ul {
     margin: 0;
+    padding: 0;
+}
+
+/* Podstawowe style dla całej strony */
+body {
     font-family: Arial, sans-serif;
-    background-color: #fde4ec;
-    color: #4a2b3a;
+    line-height: 1.6;
 }
 
 header {
-    background-color: #c2185b;
-    color: white;
+    background-color: #333;
+    color: #fff;
     padding: 20px;
 }
 
@@ -842,161 +1673,32 @@ header h1 {
     margin: 0;
 }
 
-/* ТЕЛЕФОН: 1 колонка */
-.sale {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 15px;
+nav ul {
+    list-style-type: none;
+}
+
+nav ul li {
+    display: inline;
+    margin-right: 20px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+}
+
+main {
     padding: 20px;
 }
 
-.karta {
-    background-color: white;
-    border: 1px solid #f4b6c9;
-    border-left: 6px solid hotpink;
-    border-radius: 8px;
-    padding: 15px;
-}
-
-.karta h2 { margin: 0 0 8px 0; }
-.karta p  { margin: 4px 0; }
-
-.status {
-    font-weight: bold;
-    color: green;
-}
-
-.zajeta {
-    background-color: #fff1e6;
-    border-left-color: #c0581a;
-}
-
-.zajeta .status {
-    color: #c0581a;
+section {
+    margin-bottom: 20px;
 }
 
 footer {
+    background-color: #333;
+    color: #fff;
     text-align: center;
     padding: 10px;
 }
-
-/* КОМП'ЮТЕР: від 700px 3 колонки. @media завжди в кінці файлу */
-@media (min-width: 700px) {
-    .sale {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
 ```
-
-| Властивість | Значення |
-| --- | --- |
-| `display: grid` | робить елемент сіткою; ставиться на **контейнер** (`.sale`, `.pracownie`), не на картки |
-| `grid-template-columns: 1fr` | одна колонка на всю ширину |
-| `grid-template-columns: repeat(3, 1fr)` | 3 однакові колонки |
-| `grid-template-columns: 200px 1fr` | вузька 200px + широка на решту |
-| `fr` | частка вільного місця: `1fr 2fr` = друга вдвічі ширша |
-| `gap: 15px` | проміжок між клітинками (równe odstępy) |
-| `grid-column: 1 / 3` | займає 2 колонки, як `colspan` |
-| `grid-column: span 2` | те саме коротше |
-
-| Запис | Коли діє |
-| --- | --- |
-| `@media (min-width: 700px)` | 700px і ширше (комп'ютер) |
-| `@media (max-width: 600px)` | 600px і вужче (телефон) |
-| `@media (min-width: 480px) and (max-width: 1024px)` | обидві умови разом |
-| `@media (max-width: 480px), (min-width: 1200px)` | кома = «або» |
-| `@media (orientation: landscape)` | телефон горизонтально |
-
-- Mobile first: спочатку стилі для телефона, у `@media (min-width: ...)` зміни для великого екрана.
-- `@media` у **кінці** CSS.
-- У `@media` повторюєш селектор: `@media (...) { .sale { ... } }`. Фігурних дужок дві пари.
-
-Три розміри:
-
-```css
-.sale { display: grid; grid-template-columns: 1fr; gap: 15px; }
-
-@media (min-width: 600px) {
-    .sale { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (min-width: 1000px) {
-    .sale { grid-template-columns: repeat(3, 1fr); }
-}
-```
-
-Двоколонковий шаблон з лекції:
-
-```css
-#top { display: grid; gap: 10px; }
-
-@media (min-width: 800px) {
-    #top { grid-template-columns: 200px 1fr; }
-    #NAGLOWEK, #STOPKA { grid-column: 1 / 3; }
-}
-```
-
-**Перевірка:** F12, потім Ctrl+Shift+M, впиши ширину 375, 699, 700. Ще раз Ctrl+Shift+M повертає звичайний вигляд.
-
----
-
-## 20. Чекліст і всі помилки
-
-### Генеральна репетиція: сторінка Trener з нуля
-
-- [ ] `index.html` і `style.css` в одній папці, CSS через `link`.
-- [ ] У `head` є `charset` і `viewport`.
-- [ ] `header`: темний фон, світлий текст.
-- [ ] `nav` зі списку посилань: без крапок, в один рядок, `:hover`.
-- [ ] `main class="sale"` з 6 картками: Rehabilitacja, Wolne ciężary, Maszyny, Cardio, Zajęcia grupowe (`karta zajeta`), Strefa Glute (`karta glute`).
-- [ ] Картки: білий фон, рамка, ліва смужка, `padding`, `border-radius`.
-- [ ] На телефоні одна колонка, від 700px три (`grid`, `gap`, `@media`).
-- [ ] Таблиця з `colspan` і `rowspan`, `border-collapse: collapse`.
-- [ ] Форма у `fieldset`: ім'я, e-mail, `select` з `optgroup`, radio, checkbox, `textarea`, submit, reset, усе з `label`.
-- [ ] `footer` з `&copy; 2026`.
-
-### Коли щось не працює
-
-1. Ctrl+S у всіх файлах, потім F5.
-2. Стилів немає зовсім → `href` не збігається з файлом.
-3. Не спрацювало одне правило → одрук у селекторі, забута крапка перед класом, клас не доданий у HTML, пропущена `;` або `}` вище.
-4. Правило є, але не діє → сильніше правило (`#id` > `.klasa` > тег) або стоїть нижче.
-5. Клік по підпису не працює → `for` ≠ `id` або в поля немає `id`.
-6. Таблиця з'їжджає → порахуй колонки в кожному рядку, перевір `rowspan`.
-
-### Усі помилки з наших занять
-
-| Помилка | Правильно |
-| --- | --- |
-| `<legent>` | `<legend>` |
-| `type="test"` | `type="text"` |
-| `encrype` | `enctype` |
-| `h1` всередині `p` | заголовок окремо |
-| назва списку всередині `ol` | `h2` над списком |
-| `</li>` до вкладеного `ul` | `</li>` після `</ul>` |
-| `<tr colspan="3">` | `<tr><th colspan="3">...</th></tr>` |
-| `colspan` для високої клітинки | `rowspan` |
-| текст прямо в `head` | `<title>` усередині `head` |
-| `for="Uczelnia"` без `id` у поля | `for="uczelnia"` і `id="uczelnia"` |
-| `<p>` замість `<label>` | `<label for="...">` |
-| різні `name` у radio | однаковий `name` |
-| `checked` на `option` | `selected` |
-| `selected` на checkbox | `checked` |
-| `image.jpeg`, `image/gift` | `image/jpeg`, `image/gif` |
-| HTML-теги у файлі `.css` | у `.css` лише правила |
-| `href` не збігається з файлом | буква в букву |
-| `.karta h1` для h1 поза карткою | `h1` або `#tytul` |
-| числа не з умови (10px замість 20px) | читай числа з завдання |
-
-### VS Code: набери і натисни Tab
-
-| Скорочення | Результат |
-| --- | --- |
-| `!` | увесь каркас |
-| `link:css` | `<link rel="stylesheet" href="style.css">` |
-| `table>tr*3>td*4` | таблиця 3 на 4 |
-| `ul>li*5` | список з 5 пунктів |
-| `article.karta` | `<article class="karta"></article>` |
-| `input:radio` | `<input type="radio" name="" id="">` |
-
-Go Live (внизу справа) відкриває сторінку з автооновленням. Alt+Shift+F вирівнює відступи. Ctrl+/ коментує рядок.
